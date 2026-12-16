@@ -1,16 +1,24 @@
 # CST 双频 MIMO 天线：参数化建模与多目标优化
 
-用 CST Studio Suite 2026 建立、由优化算法驱动的 **双单元正交极化 U 槽加载 + 哑铃型 DGS 去耦双频 MIMO 微带贴片天线**。本仓库包含可复现的建模脚本、单点核验、约束多目标优化驱动，以及 **95 次真实 CST 全波求解的完整评估账本**。实验按「明确指标 → 参数化建模 → 数学模型 → 选算法 → 自动化闭环 → 迭代寻优」六步组织，逐步实录见 [`OPTIMIZATION_WORKFLOW.md`](OPTIMIZATION_WORKFLOW.md)。
+用 CST Studio Suite 2026 建立、由优化算法驱动的双频 MIMO 微带天线。项目经历两代拓扑、共 **286 次真实 CST 全波求解**，最终以 **19 个 Pareto 非支配解**收官（全约束可行解 0 个，已如实记录）。实验按「明确指标 → 参数化建模 → 数学模型 → 选算法 → 自动化闭环 → 迭代寻优」六步组织，逐步实录见 [`OPTIMIZATION_WORKFLOW.md`](OPTIMIZATION_WORKFLOW.md)，最终结论见 [`FINAL_OPTIMIZATION_REPORT.md`](FINAL_OPTIMIZATION_REPORT.md)。
 
 ## 一、天线模型与指标
 
+两代拓扑并存于本仓库，各自有独立脚本、工程、账本与报告：
+
+| | V1（P1–P6） | V2（P7，最终） |
+|---|---|---|
+| 结构 | 双单元正交极化 U 槽贴片 + 哑铃型 DGS 去耦 | 正交极化 H 槽孔径耦合**双层堆叠**贴片 + 两层空气隙 |
+| 基板 | FR-4（P2/P5）与 Rogers RO4350B（P6） | Rogers RO4350B（εr=3.66，tanδ=0.0037） |
+| 脚本 | `dualband_mimo_model.py`（FR-4）、`dualband_mimo_ro4350.py` | `dualband_mimo_acsp.py` |
+| 变量 | 16 个（阶段一 10 维核心） | 16 个（10 核心 + 6 高级） |
+| 双频机理 | 同一贴片基模 + U 槽高阶模（谐振浅） | 下贴片控 B1、上贴片控 B2（独立谐振层） |
+
+**频段口径**：B1 = 2.40–2.50 GHz（ISM）；B2 = **3.70–3.95 GHz**。原始设计为 3.40–3.60 GHz，经 190 次求解确认物理不可达后，按选项 A 调整并同步远场监视点至 3.85 GHz（详见 `P5_REPORT.md`）。仓库中 `dualband_mimo_model.py` 与 `verify_singlepoint.py` 的常量已同步到该口径；V1 旧频段的历史数据保留在 `P2_REPORT.md` 与 `p2_ledger.jsonl`。
+
 | 项 | 取值 |
 |---|---|
-| 结构 | 2 个正交极化（0°/90°）U 槽贴片 + 接地板哑铃型 DGS 去耦 |
-| 工作频段 | B1 = 2.40–2.50 GHz（ISM）；B2 = 3.40–3.60 GHz（Sub-6G n78 邻近） |
-| 基板 | FR-4（εr=4.4，tanδ=0.02，h=1.6 mm，铜厚 0.035 mm），地板 120×70 mm |
-| 端口/求解 | 2 个 50 Ω 波导端口（ymin / xmax）；时域 Hex，双频远场监视 |
-| 设计变量 | 16 个 CST 参数，阶段一开放 10 个核心变量（`inset_2` 镜像 `inset_1`） |
+| 端口/求解 | 2 个 50 Ω 波导端口（ymin / xmax）；时域 Hex，双频远场监视（2.45 / 3.85 GHz） |
 | 目标（最小化） | 最差带内 Spp、最差 \|S21\|、负辐射效率 |
 | 硬约束 | Spp ≤ −10 dB、\|S21\| ≤ −15 dB、η_rad ≥ 70%、ECC ≤ 0.05、功率平衡 ≤ 3% |
 
@@ -33,6 +41,8 @@
 | ④ 选算法 | 按 60 s/次与 10 维，选约束 NSGA-II + 约束 DE + 局部 DE | `p2_optimize.py`、`p3_de.py`、`p4_local.py` |
 | ⑤ 自动化闭环 | 写参→重建→重施 GPU 开关→求解→读数→记账→异常重试 | `dualband_mimo_model.py::evaluate()`、`p2_ledger.jsonl` |
 | ⑥ 迭代寻优 | 探针定谐振族 → 种子化 → 4 轮共 95 次真实求解 → 离线归档 | `p2_ledger.jsonl`、`p2_archive.json`、`p3/p4_summary.json`、`P2_REPORT.md` |
+
+> 上表记录的是 P2 阶段（V1 FR-4，旧 B2 3.40–3.60 GHz）的 95 次求解。此后在同一六步框架下继续推进：**P5** 选项 A 重定 B2 频段（47 点）、**P6** 选项 B 换 RO4350B（48 点）、**P7** 改拓扑为 V2 并两轮 DE（96 点），全项目累计 **286 次真实 CST 求解**。各阶段独立账本、独立工程、可回退，详见对应报告。
 
 ## 三、实测结果（取自账本与报告）
 
@@ -89,23 +99,40 @@ python p2_archive.py
 | 文件 | 说明 |
 |---|---|
 | `OPTIMIZATION_WORKFLOW.md` | **六步流程实录**（每步做了什么、产出什么文件） |
-| `MODEL_DECISION.md` / `P1_REPORT.md` / `P2_REPORT.md` / `P5_REPORT.md` / `P6_REPORT.md` | 模型定案 / P1 单点验收 / P2、P5、P6 优化实测报告 |
-| `dualband_mimo_model.py` | 参数化建模 + `evaluate()` 闭环 |
+| `MODEL_DECISION.md` / `P1_REPORT.md` / `P2_REPORT.md` / `P5_REPORT.md` / `P6_REPORT.md` / `P7_REPORT.md` / `TOPOLOGY_V2_DESIGN.md` / `FINAL_OPTIMIZATION_REPORT.md` | 模型定案 / 各阶段实测报告 / V2 设计 / **最终报告** |
+| `dualband_mimo_model.py` | V1 FR-4 参数化建模 + `evaluate()` 闭环 |
+| `dualband_mimo_ro4350.py` | V1 RO4350B 基板建模（选项 B，不覆盖原 FR-4 脚本） |
+| `dualband_mimo_acsp.py` | **V2 O-ACSP-MIMO 三层堆叠建模 + `evaluate()`** |
 | `verify_singlepoint.py` | 单点 8 项核验 |
 | `cst_patch_model.py` / `opt_run.py` | 早期单端口贴片基线与优化入口 |
-| `p2_optimize.py` / `p3_de.py` / `p4_local.py` / `p5_optimize.py` / `p6_optimize.py` | 约束 NSGA-II / 窄域 DE / 局部 DE / 选项 A DE / 选项 B DE |
-| `dualband_mimo_ro4350.py` | RO4350B 基板建模（选项 B，不覆盖原 FR-4 脚本） |
-| `p2_probe*.py` / `p2_deep_probe.py` | 单变量物理探针 |
-| `p2_archive.py` | 离线重算帕累托档案 |
+| `p2_optimize.py` / `p3_de.py` / `p4_local.py` / `p5_optimize.py` / `p6_optimize.py` / `p7_optimize.py` | 约束 NSGA-II / 窄域 DE / 局部 DE / 选项 A DE / 选项 B DE / **V2 DE** |
+| `p2_probe*.py` / `p2_deep_probe.py` / `p5_check_optionA.py` / `p7_probe*.py` | 单变量物理探针 |
+| `gpu_probe*.py` / `fresh_de_probe.py` / `probe_state.py` / `stress.py` / `test_loop.py` / `diag_*.py` | GPU 开关、DE 生命周期、参数化活性与稳定性探针 |
+| `p2_archive.py` / `pareto_final.py` | 离线重算帕累托档案 / 最终三目标前沿分析 |
 | `optlib/` | 串行仿真优化器适配层（缓存/日志/续跑） |
-| `p2_ledger.jsonl` / `p5_ledger.jsonl` / `p6_ledger.jsonl` | **95 + 47 + 48 次真实 CST 求解账本**（唯一事实源） |
-| `verify_report.json` / `p2_archive.json` / `p3_summary.json` / `p4_summary.json` / `p5_summary.json` / `p6_summary.json` | 核验与优化结果 |
+| `p2_ledger.jsonl` / `p5_ledger.jsonl` / `p6_ledger.jsonl` / `p7_ledger.jsonl` | **95 / 52 / 48 / 107 行真实 CST 求解账本**（唯一事实源；含 error 记录） |
+| `verify_report.json` / `p2_archive.json` / `p3–p7_summary.json` / `pareto_final.json` | 核验与优化结果 |
+| `pareto_figures/` | 匹配–效率、匹配–隔离、3D 三目标前沿图 |
 
-## 七、未验证项
+## 七、最终结果摘要
 
-- 帕累托前沿图与拐点分析未产出（子任务被停止）；账本完整保留，可离线重算。
-- 功率平衡 g8 在标称失配点超 3%，需在匹配改善后细网格复测。
-- 增益/效率目标来自 2.45/3.5 GHz 两远场监视点，非全带连续采样。
+当前频段（B1 2.40–2.50 / B2 3.70–3.95 GHz）共 191 个真实评估点（P5 FR-4 47 + P6 RO4350B 48 + P7 V2 96），**19 个 Pareto 非支配解**：
+
+| 代表解 | 最差 Spp | 最差 \|S21\| | 辐射效率 | cv |
+|---|---|---|---|---|
+| 拐点（V2 P7） | −1.85 dB | −55.4 dB | **86.6%** | 1.510 |
+| 最高效率（V2 P7） | −1.79 dB | −52.8 dB | **88.5%** | 1.572 |
+| 最深匹配（P5 FR-4） | **−2.72 dB** | −29.1 dB | 33.1% | 1.902 |
+| 最强隔离（P5 FR-4） | −0.52 dB | **−62.8 dB** | 1.2% | 2.847 |
+
+**全约束可行解 0 个**：V2 中 h_air2≈5 时 B1 深（−8.5 dB）B2 浅（−0.6），h_air2≈2 时 B2 深（−3.0）B1 浅（−1.9），两频带深度互锁属拓扑级权衡。详见 `FINAL_OPTIMIZATION_REPORT.md` 第 5 节。
+
+## 八、未验证项与局限
+
+- 增益/效率目标来自 2.45 / 3.85 GHz 两个远场监视点，非全带连续采样。
+- 功率平衡 g8 在标称失配点曾超 3%，未关闭。
+- 全带 Spp ≤ −10 dB 未达成；本仓库以 Pareto 前沿作为阶段性成果交付。
+- 拐点解尚未做公差/良率扫描验证可制造性。
 
 ## 许可
 

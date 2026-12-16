@@ -60,13 +60,13 @@ GROUND_Y = 70.0      # ground / substrate Y dimension (mm)
 F_MIN = 1.80         # solver sweep start (GHz)
 F_MAX = 4.50         # solver sweep end (GHz)
 F_MON1 = 2.45        # farfield monitor 1 frequency (GHz)
-F_MON2 = 3.50        # farfield monitor 2 frequency (GHz)
+F_MON2 = 3.85        # farfield monitor 2 frequency (GHz); Option A: inside B2 3.70-3.95
 
-# Target operating bands (GHz): B1 (2.45 ISM), B2 (3.5 Sub-6G)
+# Target operating bands (GHz): B1 (2.45 ISM), B2 (3.70-3.95, Option A retune)
 B1_LOW = 2.40
 B1_HIGH = 2.50
-B2_LOW = 3.40
-B2_HIGH = 3.60
+B2_LOW = 3.70
+B2_HIGH = 3.95
 
 # Optimisation variables (16): name -> (lower, upper) in mm, matching MODEL_DECISION.md §3.2
 BOUNDS: dict[str, tuple[float, float]] = {
@@ -485,7 +485,7 @@ def vba_steps() -> list[tuple[str, str]]:
         ' .RatioLimit "15"\n'
         "End With")))
     steps.append(("monitor_farfield_245", _monitor_farfield_vba("farfield (f=2.45)", "2.45")))
-    steps.append(("monitor_farfield_350", _monitor_farfield_vba("farfield (f=3.5)", "3.5")))
+    steps.append(("monitor_farfield_385", _monitor_farfield_vba("farfield (f=3.85)", "3.85")))
     steps.append(("solver_td", (
         "' AutoNormImpedance \"False\" normalizes S-parameters to each port's calculated\n"
         "' impedance (NormingImpedance \"50\" only applies when AutoNormImpedance=\"True\").\n"

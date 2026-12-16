@@ -102,7 +102,7 @@ FREQ_COVERAGE_MAX_GHZ: float = 4.50
 FREQ_COVERAGE_TOL_GHZ: float = 1e-3
 
 BAND_B1_GHZ: tuple[float, float] = (2.40, 2.50)
-BAND_B2_GHZ: tuple[float, float] = (3.40, 3.60)
+BAND_B2_GHZ: tuple[float, float] = (3.70, 3.95)
 BANDS: dict[str, tuple[float, float]] = {
     "b1": BAND_B1_GHZ,
     "b2": BAND_B2_GHZ,
