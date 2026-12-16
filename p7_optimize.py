@@ -56,6 +56,18 @@ def vec(**ov):
 #   High band dip tracks p2_L (18->4.43GHz, 24->3.64, 30->3.16, 36->3.0) but is shallow
 #   (~-1dB) -> p2_L~24-26 for B2 center, longer slot_l / tuned stubs to deepen coupling.
 SEEDS = [
+    # Round-3/4 probes: thin h_air2 deepens upper-patch coupling dramatically
+    # (B2 dip -5.19 dB @3.749 GHz with h_air2=2.0), but B1 gets shallow ->
+    # retune p1_L to recover B1 while keeping h_air2 thin.
+    vec(p1_W=36.0, p1_L=36.0, p2_W=26.0, p2_L=22.0, h_air1=1.5, h_air2=2.0,
+        slot_l=20.0, slot_arm_l=9.0, stub_1=9.0, feed_w=3.45, cwin_w=16.0,
+        cwin_l=7.0, slot_w=1.6, stub_2=9.0, elem_gap=16.0, elem2_y_off=0.0),
+    vec(p1_W=36.0, p1_L=39.0, p2_W=26.0, p2_L=21.0, h_air1=2.0, h_air2=2.0,
+        slot_l=20.0, slot_arm_l=9.0, stub_1=9.0, feed_w=3.45, cwin_w=16.0,
+        cwin_l=7.0, slot_w=1.6, stub_2=9.0, elem_gap=16.0, elem2_y_off=0.0),
+    vec(p1_W=35.0, p1_L=38.0, p2_W=25.0, p2_L=23.0, h_air1=2.2, h_air2=2.4,
+        slot_l=19.0, slot_arm_l=8.5, stub_1=10.0, feed_w=3.5, cwin_w=15.5,
+        cwin_l=6.5, slot_w=1.7, stub_2=10.0, elem_gap=15.5, elem2_y_off=0.0),
     vec(p1_L=38.0, p2_L=24.0, slot_l=18.0, slot_arm_l=8.5,
         stub_1=11.0, stub_2=11.0),                              # probe-corrected: shorter p1_L, p2_L at B2, stronger slot
     vec(p1_L=39.0, p2_L=26.0, h_air1=2.2, h_air2=5.0,
