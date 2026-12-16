@@ -51,7 +51,11 @@
 
 最佳双频均衡点：`patch_W=38.835, patch_L=27.95, feed_w=3.917, inset=9.625, uslot_w=11.13, uslot_l=15.756, uslot_t=1.818, elem_gap=20.577, dgs_slot_l=13.075, dgs_slot_w=1.681` → B1 S11 −2.42/−2.50 dB，B2 −2.00/−2.12 dB，S21 −61.3/−39.8 dB，η_rad_min 17.1%。
 
-**未达可行的诚实归因**：低频拉回 2.45 GHz 后，高频谐振落在 3.84–3.86 GHz，偏离 3.40–3.60 GHz 目标带；FR-4 h=1.6 mm 在 2.45 GHz 的 −10 dB 理论带宽仅约 50–100 MHz，目标带恰为 100 MHz，属窄带极限。未事后放宽阈值造可行解。后续方向见 `P2_REPORT.md` 第 4 节（放宽 B2 / 换 RO4350B / 扩结构上界 / 接受当前 Pareto）。
+**未达可行的诚实归因**：低频拉回 2.45 GHz 后，高频谐振落在 3.84–3.86 GHz，偏离 3.40–3.60 GHz 目标带；FR-4 h=1.6 mm 在 2.45 GHz 的 −10 dB 理论带宽仅约 50–100 MHz，目标带恰为 100 MHz，属窄带极限。未事后放宽阈值造可行解。
+
+**P5 选项 A（B2 改 3.70–3.95 GHz）**：`p5_optimize.py`，47 个有效点，全部 GPU 生效。新 B2 把高频谐振（3.84–3.86 GHz）纳入带内，B2 最差 Spp 从 −1.56 改善到 **−4.97 dB**，效率 31.6%–33.4%，cv 1.804，**仍 0 可行解**。过程中一次 `Solver_PP` 远场后处理挂起，已通过挂起点惩罚缓存 + 超时 300 s + 有效点热启动修复（详见 `P5_REPORT.md`）。
+
+**P6 选项 B（换 Rogers RO4350B，εr=3.66 / tanδ=0.0037）**：`dualband_mimo_ro4350.py` + `p6_optimize.py`，48 个有效点、0 异常、全部 GPU 生效。效率瓶颈解决——**辐射效率最高 73.5%**（FR-4 为 33.4%），效率约束 g4 接近满足（−0.05）；但低 εr 让谐振上移约 9.7%，最差 Spp 反而退化到 −1.36 dB，cv 1.650，**仍 0 可行解**。结论：换材料解决效率、没解决匹配；同一拓扑已到平台期，需改拓扑（详见 `P6_REPORT.md`）。
 
 ## 四、运行环境与复现
 
@@ -85,16 +89,17 @@ python p2_archive.py
 | 文件 | 说明 |
 |---|---|
 | `OPTIMIZATION_WORKFLOW.md` | **六步流程实录**（每步做了什么、产出什么文件） |
-| `MODEL_DECISION.md` / `P1_REPORT.md` / `P2_REPORT.md` | 模型定案 / P1 单点验收 / P2 优化实测报告 |
+| `MODEL_DECISION.md` / `P1_REPORT.md` / `P2_REPORT.md` / `P5_REPORT.md` / `P6_REPORT.md` | 模型定案 / P1 单点验收 / P2、P5、P6 优化实测报告 |
 | `dualband_mimo_model.py` | 参数化建模 + `evaluate()` 闭环 |
 | `verify_singlepoint.py` | 单点 8 项核验 |
 | `cst_patch_model.py` / `opt_run.py` | 早期单端口贴片基线与优化入口 |
-| `p2_optimize.py` / `p3_de.py` / `p4_local.py` | 约束 NSGA-II / 窄域 DE / 局部 DE |
+| `p2_optimize.py` / `p3_de.py` / `p4_local.py` / `p5_optimize.py` / `p6_optimize.py` | 约束 NSGA-II / 窄域 DE / 局部 DE / 选项 A DE / 选项 B DE |
+| `dualband_mimo_ro4350.py` | RO4350B 基板建模（选项 B，不覆盖原 FR-4 脚本） |
 | `p2_probe*.py` / `p2_deep_probe.py` | 单变量物理探针 |
 | `p2_archive.py` | 离线重算帕累托档案 |
 | `optlib/` | 串行仿真优化器适配层（缓存/日志/续跑） |
-| `p2_ledger.jsonl` | **95 次真实 CST 求解账本** |
-| `verify_report.json` / `p2_archive.json` / `p3_summary.json` / `p4_summary.json` | 核验与优化结果 |
+| `p2_ledger.jsonl` / `p5_ledger.jsonl` / `p6_ledger.jsonl` | **95 + 47 + 48 次真实 CST 求解账本**（唯一事实源） |
+| `verify_report.json` / `p2_archive.json` / `p3_summary.json` / `p4_summary.json` / `p5_summary.json` / `p6_summary.json` | 核验与优化结果 |
 
 ## 七、未验证项
 

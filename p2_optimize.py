@@ -121,13 +121,17 @@ class Evaluator:
 
         t0 = time.time()
         try:
-            out = self.ant.evaluate(p, timeout_s=900.0)
+            out = self.ant.evaluate(p, timeout_s=300.0)
         except Exception as exc:  # transient solver issue -> penalise, do not cache
             self.error_count += 1
             err = {"key": k, "x": rec["x"], "params": p, "timestamp": now(),
                    "simulated": False, "status": "error", "error": str(exc)[:500],
                    "objectives": [30.0, 0.0, 0.0], "g": [1, 1, 1, 1, 500.0],
                    "cv": 504.0, "geom_ok": True, "metrics": {}, "elapsed_s": round(time.time() - t0, 2)}
+            # Cache the failure in memory for this run: DE evaluates each trial
+            # twice (func then constraint), and a hung solver point must not be
+            # re-simulated immediately.
+            self.cache[k] = err
             with open(LEDGER, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(err, ensure_ascii=False) + "\n")
             return err

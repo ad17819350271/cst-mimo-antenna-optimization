@@ -22,3 +22,6 @@ desktop.ini
 # Local-only run logs (keep structured JSONL ledgers instead)
 *.log
 !p2_ledger.jsonl
+
+!p5_ledger.jsonl
+!p6_ledger.jsonl
