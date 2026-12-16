@@ -1,0 +1,319 @@
+{
+  "project": "E:\\dsh-data\\cst-opt\\dualband_mimo.cst",
+  "checks": [
+    {
+      "name": "project_and_parameters",
+      "status": "PASS",
+      "evidence": "project=dualband_mimo.cst (51336 bytes); Parameters.json total=28; opt=16/16; fixed_core=8/8; monitors=2/2"
+    },
+    {
+      "name": "result_tree_s_parameters",
+      "status": "PASS",
+      "evidence": "cst.results tree has 56 items; all 4 required S-parameter curves present: 1D Results\\S-Parameters\\S1,1, 1D Results\\S-Parameters\\S2,2, 1D Results\\S-Parameters\\S2,1, 1D Results\\S-Parameters\\S1,2"
+    },
+    {
+      "name": "s_curves_coverage_and_reciprocity",
+      "status": "PASS",
+      "evidence": "S11(n=1001, 1.80-4.50 GHz), S22(n=1001, 1.80-4.50 GHz), S21(n=1001, 1.80-4.50 GHz), S12(n=1001, 1.80-4.50 GHz); reciprocity[complex_relative] max|S21-S12|/max(|S21|,|S12|,eps)=0.0818 (threshold<0.05; using complex relative criterion because strong-coupling points n=208<10 at >=-40.0 dB, avoiding deep-null noise FAIL); full-band max=15.3457 dB at 1.8324 GHz (deep-null diagnostic only), strong-only=1.9291 dB, in-band=4.6641 dB"
+    },
+    {
+      "name": "dualband_s_metrics",
+      "status": "PASS",
+      "evidence": "B1(2.40-2.50 GHz): S11_max=-0.72 dB, S22_max=-0.76 dB, S21_max=-59.98 dB, BW10_P1=0.0 MHz, BW10_P2=0.0 MHz | B2(3.40-3.60 GHz): S11_max=-1.06 dB, S22_max=-1.11 dB, S21_max=-48.23 dB, BW10_P1=0.0 MHz, BW10_P2=0.0 MHz"
+    },
+    {
+      "name": "s_parameter_ecc",
+      "status": "PASS",
+      "evidence": "B1: ECC_S_max=0.00008 at 2.4426 GHz | B2: ECC_S_max=0.00042 at 3.5901 GHz"
+    },
+    {
+      "name": "efficiency",
+      "status": "PASS",
+      "evidence": "rad_eff_p1(B1=4.93%, B2=27.25%, pts=2); tot_eff_p1(B1=0.78%, B2=6.26%, pts=2); rad_eff_p2(B1=4.92%, B2=25.10%, pts=2); tot_eff_p2(B1=0.84%, B2=5.85%, pts=2)"
+    },
+    {
+      "name": "power_balance",
+      "status": "FAIL",
+      "evidence": "Excitation [1]: max|(P_acc-P_rad-P_loss)/P_acc|=5.39% (loss=['Loss in Dielectrics'], f=[2.45, 3.5] GHz); Excitation [2]: max|(P_acc-P_rad-P_loss)/P_acc|=5.61% (loss=['Loss in Dielectrics'], f=[2.45, 3.5] GHz) (threshold<=3.0%)"
+    },
+    {
+      "name": "gpu_acceleration_evidence",
+      "status": "PASS",
+      "evidence": "gpu_active=True; sources=['output.txt', 'MCalc.log']; evidence=output.txt: [Matrixcalc GPU acceleration: on, # of GPUs: 1] | output.txt: Hardware Accelerator Device activated: | output.txt: 1 CUDA GPU solver used, | MCalc.log: [Matrixcalc GPU acceleration: on, # of GPUs: 1] | MCalc.log: Acceleration mode: GPU | PP-GPU.log: Found 1 cuda-capable device(s).; Device 0: NVIDIA GeForce RTX 3060"
+    }
+  ],
+  "summary": {
+    "pass": 7,
+    "fail": 1,
+    "not_available": 0,
+    "overall": false
+  },
+  "metrics": {
+    "parameters": {
+      "total_in_project": 28,
+      "opt_found": 16,
+      "opt_expected": 16,
+      "fixed_core_found": 8,
+      "fixed_core_expected": 8,
+      "fixed_monitor_found": 2,
+      "fixed_monitor_expected": 2,
+      "missing_opt": [],
+      "missing_fixed_core": [],
+      "missing_fixed_monitors": [],
+      "values": {
+        "patch_W": 34.0,
+        "patch_L": 28.5,
+        "feed_w": 3.05,
+        "inset_1": 7.5,
+        "uslot_w": 15.0,
+        "uslot_l": 10.5,
+        "uslot_t": 1.2,
+        "elem_gap": 14.0,
+        "dgs_slot_l": 22.0,
+        "dgs_slot_w": 1.2,
+        "inset_2": 7.5,
+        "notch_g": 0.8,
+        "uslot_off": 1.0,
+        "elem2_y_off": 0.0,
+        "dgs_head_w": 6.0,
+        "dgs_head_l": 6.0,
+        "port_hw": 15.0,
+        "sub_h": 1.6,
+        "metal_t": 0.035,
+        "gnd_x": 120.0,
+        "gnd_y": 70.0,
+        "eps_r": 4.4,
+        "tan_d": 0.02,
+        "tan_d_freq": 2.95,
+        "fmin_GHz": 1.8,
+        "fmax_GHz": 4.5,
+        "f_mon1": 2.45,
+        "f_mon2": 3.5
+      }
+    },
+    "result_tree": {
+      "total_items": 56,
+      "s_param_items": [
+        "1D Results\\S-Parameters\\S1,1",
+        "1D Results\\S-Parameters\\S1,2",
+        "1D Results\\S-Parameters\\S2,1",
+        "1D Results\\S-Parameters\\S2,2"
+      ],
+      "required_present": [
+        "1D Results\\S-Parameters\\S1,1",
+        "1D Results\\S-Parameters\\S2,2",
+        "1D Results\\S-Parameters\\S2,1",
+        "1D Results\\S-Parameters\\S1,2"
+      ],
+      "required_missing": []
+    },
+    "s_parameters": {
+      "n_freq_points": 1001,
+      "freq_min_ghz": 1.7999999523162842,
+      "freq_max_ghz": 4.5,
+      "reciprocity_err_db": 15.345728043821431,
+      "reciprocity_err_freq_ghz": 1.8323999643325806,
+      "reciprocity_err_db_inband": 4.664051392837976,
+      "reciprocity_err_db_strong": 1.9291317134165027,
+      "reciprocity_err_strong_freq_ghz": 3.9735000133514404,
+      "reciprocity_strong_npoints": 208,
+      "reciprocity_criterion": "complex_absolute",
+      "reciprocity_complex_max": 0.005651064074958948,
+      "reciprocity_rel_err": 0.08175182054309346
+    },
+    "b1_s11_max_db": -0.7230679100432977,
+    "b1_s11_min_db": -0.7741349740854744,
+    "b1_s22_max_db": -0.7598618077936323,
+    "b1_s22_min_db": -0.8238086841272816,
+    "b1_s21_max_db": -59.98494067700288,
+    "b1_s12_max_db": -58.03696275882913,
+    "b1_bw10_p1_mhz": 0.0,
+    "b1_bw10_p2_mhz": 0.0,
+    "b1_bw10_p1_range_ghz": null,
+    "b1_bw10_p2_range_ghz": null,
+    "b2_s11_max_db": -1.0572584638280298,
+    "b2_s11_min_db": -1.3758931718187268,
+    "b2_s22_max_db": -1.1101215740304766,
+    "b2_s22_min_db": -1.3340197216431307,
+    "b2_s21_max_db": -48.2329680619414,
+    "b2_s12_max_db": -50.013799122007995,
+    "b2_bw10_p1_mhz": 0.0,
+    "b2_bw10_p2_mhz": 0.0,
+    "b2_bw10_p1_range_ghz": null,
+    "b2_bw10_p2_range_ghz": null,
+    "design_targets": {
+      "b1_match_le_-10dB": false,
+      "b1_iso_le_-15dB": true,
+      "b2_match_le_-10dB": false,
+      "b2_iso_le_-15dB": true,
+      "b1_ecc_le_0.05": true,
+      "b2_ecc_le_0.05": true,
+      "b1_rad_eff_ge_70pct": false,
+      "b2_rad_eff_ge_70pct": false,
+      "power_balance_le_3pct": false
+    },
+    "b1_ecc_s_max": 8.238516401826047e-05,
+    "b1_ecc_s_max_freq_ghz": 2.4426000118255615,
+    "b2_ecc_s_max": 0.0004237633436865087,
+    "b2_ecc_s_max_freq_ghz": 3.590100049972534,
+    "ecc_s_guard": {
+      "passivity_warning": false,
+      "severe_passivity_violation": false,
+      "b1_min_d1": 0.15337036107697744,
+      "b1_min_d2": 0.16051254647800411,
+      "b1_nonpositive_denom_count": 0,
+      "b1_total_points": 37,
+      "b2_min_d1": 0.21606697218488224,
+      "b2_min_d2": 0.22555509972346668,
+      "b2_nonpositive_denom_count": 0,
+      "b2_total_points": 74
+    },
+    "efficiency": {
+      "available": true,
+      "rad_eff_p1": {
+        "freq_ghz": [
+          2.45,
+          3.5
+        ],
+        "values": [
+          0.04933588514574383,
+          0.27253058322818724
+        ],
+        "overall_min": 0.04933588514574383,
+        "b1_min": 0.04933588514574383,
+        "b2_min": 0.27253058322818724,
+        "inband_min": 0.04933588514574383
+      },
+      "tot_eff_p1": {
+        "freq_ghz": [
+          2.45,
+          3.5
+        ],
+        "values": [
+          0.007808561229813493,
+          0.06258417636464347
+        ],
+        "overall_min": 0.007808561229813493,
+        "b1_min": 0.007808561229813493,
+        "b2_min": 0.06258417636464347,
+        "inband_min": 0.007808561229813493
+      },
+      "rad_eff_p2": {
+        "freq_ghz": [
+          2.45,
+          3.5
+        ],
+        "values": [
+          0.04916025351817227,
+          0.2509507122078588
+        ],
+        "overall_min": 0.04916025351817227,
+        "b1_min": 0.04916025351817227,
+        "b2_min": 0.2509507122078588,
+        "inband_min": 0.04916025351817227
+      },
+      "tot_eff_p2": {
+        "freq_ghz": [
+          2.45,
+          3.5
+        ],
+        "values": [
+          0.008353726224451873,
+          0.058482529099401964
+        ],
+        "overall_min": 0.008353726224451873,
+        "b1_min": 0.008353726224451873,
+        "b2_min": 0.058482529099401964,
+        "inband_min": 0.008353726224451873
+      }
+    },
+    "power_balance": {
+      "available": true,
+      "max_abs_rel_err": 0.05607817879109379,
+      "threshold": 0.03,
+      "overview_note": "simulation_overview.json has no power_balance field",
+      "excitations": {
+        "Excitation [1]": {
+          "loss_available": true,
+          "loss_curves": [
+            "Loss in Dielectrics"
+          ],
+          "freq_ghz": [
+            2.45,
+            3.5
+          ],
+          "p_acc": [
+            0.07913672985440631,
+            0.1148204645939541
+          ],
+          "p_rad": [
+            0.0039042806149067466,
+            0.03129208818232173
+          ],
+          "p_loss": [
+            0.07096798227247905,
+            0.08057670764824683
+          ],
+          "rel_err": [
+            0.05388732861297363,
+            0.0257068178031129
+          ],
+          "max_abs_rel_err": 0.05388732861297363
+        },
+        "Excitation [2]": {
+          "loss_available": true,
+          "loss_curves": [
+            "Loss in Dielectrics"
+          ],
+          "freq_ghz": [
+            2.45,
+            3.5
+          ],
+          "p_acc": [
+            0.08496423051768728,
+            0.11652194286454494
+          ],
+          "p_rad": [
+            0.004176863112225936,
+            0.02924126454970098
+          ],
+          "p_loss": [
+            0.07602272809564277,
+            0.08720369316169418
+          ],
+          "rel_err": [
+            0.05607817879109379,
+            0.0006606923233271728
+          ],
+          "max_abs_rel_err": 0.05607817879109379
+        }
+      }
+    },
+    "gpu_active": true,
+    "gpu_evidence": {
+      "gpu_active": true,
+      "num_gpus_actual": 0,
+      "num_gpus_requested": 1,
+      "sources": [
+        "output.txt",
+        "MCalc.log"
+      ],
+      "matched_lines": [
+        "output.txt: [Matrixcalc GPU acceleration: on, # of GPUs: 1]",
+        "output.txt: Hardware Accelerator Device activated:",
+        "output.txt: 1 CUDA GPU solver used,",
+        "MCalc.log: [Matrixcalc GPU acceleration: on, # of GPUs: 1]",
+        "MCalc.log: Acceleration mode: GPU"
+      ],
+      "negative_notes": [
+        "simulation_overview.json: solver_hwacc_usage.num_gpus=0"
+      ],
+      "pp_gpu_info": [
+        "Found 1 cuda-capable device(s).",
+        "Device 0: NVIDIA GeForce RTX 3060",
+        "CUDA_VISIBLE_DEVICES is set to: 0",
+        "CUDA Driver Version / Runtime Version: 13.4 / 12.8"
+      ]
+    }
+  }
+}

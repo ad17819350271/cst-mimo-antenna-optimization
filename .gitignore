@@ -1,0 +1,24 @@
+# CST project binaries and solver outputs
+*.cst
+*.cst.sweep.json
+Result/
+Model/
+ModelCache/
+Temp/
+*_verify_report.json
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+
+# Local-only run logs (keep structured JSONL ledgers instead)
+*.log
+!p2_ledger.jsonl
