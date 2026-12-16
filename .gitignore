@@ -1,5 +1,4 @@
-# CST project binaries and solver outputs
-*.cst
+# CST solver outputs (project files *.cst are included so the models are reproducible)
 *.cst.sweep.json
 Result/
 Model/
